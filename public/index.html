@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guitar Marketplace - Buy, Sell & Auction Guitars</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎸 Guitar Marketplace</h1>
+            <nav id="mainNav">
+                <button onclick="showSection('products')">Browse</button>
+                <button onclick="showSection('auctions')">Auctions</button>
+                <button onclick="showSection('sell')">Sell</button>
+                <div id="authButtons">
+                    <button onclick="showSection('login')">Login</button>
+                    <button onclick="showSection('register')">Register</button>
+                </div>
+                <div id="userMenu" style="display: none;">
+                    <span id="welcomeUser"></span>
+                    <button onclick="showSection('myListings')">My Listings</button>
+                    <button onclick="logout()">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Login Section -->
+        <section id="loginSection" class="section" style="display: none;">
+            <h2>Login</h2>
+            <form id="loginForm" onsubmit="login(event)">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" onclick="showSection('register')">Register here</a></p>
+        </section>
+
+        <!-- Register Section -->
+        <section id="registerSection" class="section" style="display: none;">
+            <h2>Register</h2>
+            <form id="registerForm" onsubmit="register(event)">
+                <input type="text" id="regUsername" placeholder="Username" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="password" id="regPassword" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+            <p>Already have an account? <a href="#" onclick="showSection('login')">Login here</a></p>
+        </section>
+
+        <!-- Products Section -->
+        <section id="productsSection" class="section">
+            <h2>Browse Guitars</h2>
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="Search guitars..." onkeyup="filterProducts()">
+                <select id="categoryFilter" onchange="filterProducts()">
+                    <option value="">All Categories</option>
+                    <option value="Electric">Electric</option>
+                    <option value="Acoustic">Acoustic</option>
+                    <option value="Bass">Bass</option>
+                    <option value="Classical">Classical</option>
+                    <option value="Accessories">Accessories</option>
+                </select>
+            </div>
+            <div id="productsList" class="products-grid"></div>
+        </section>
+
+        <!-- Auctions Section -->
+        <section id="auctionsSection" class="section" style="display: none;">
+            <h2>Live Auctions</h2>
+            <div id="auctionsList" class="products-grid"></div>
+        </section>
+
+        <!-- Sell Section -->
+        <section id="sellSection" class="section" style="display: none;">
+            <h2>List Your Guitar</h2>
+            <form id="sellForm" onsubmit="createListing(event)">
+                <input type="text" id="productTitle" placeholder="Title" required>
+                <textarea id="productDescription" placeholder="Description" rows="4"></textarea>
+                <input type="number" id="productPrice" placeholder="Price ($)" step="0.01" required>
+                <select id="productCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Electric">Electric</option>
+                    <option value="Acoustic">Acoustic</option>
+                    <option value="Bass">Bass</option>
+                    <option value="Classical">Classical</option>
+                    <option value="Accessories">Accessories</option>
+                </select>
+                <select id="productCondition" required>
+                    <option value="">Select Condition</option>
+                    <option value="New">New</option>
+                    <option value="Like New">Like New</option>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                </select>
+                <input type="url" id="productImage" placeholder="Image URL (optional)">
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="isAuction">
+                        List as Auction
+                    </label>
+                </div>
+                <div id="auctionFields" style="display: none;">
+                    <input type="number" id="auctionDuration" placeholder="Duration (hours)" min="1">
+                    <input type="number" id="buyoutPrice" placeholder="Buy Now Price (optional)" step="0.01">
+                </div>
+                <button type="submit">Create Listing</button>
+            </form>
+        </section>
+
+        <!-- My Listings Section -->
+        <section id="myListingsSection" class="section" style="display: none;">
+            <h2>My Listings</h2>
+            <div id="myListingsList" class="products-grid"></div>
+        </section>
+
+        <!-- Product Detail Modal -->
+        <div id="productModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div id="productDetail"></div>
+            </div>
+        </div>
+
+        <!-- Auction Detail Modal -->
+        <div id="auctionModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeAuctionModal()">&times;</span>
+                <div id="auctionDetail"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Guitar Marketplace - Your community for guitar enthusiasts</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
