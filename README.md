@@ -143,11 +143,69 @@ ai-copilot-repo-1/
 
 ## Security Notes
 
-- This is a demonstration application
-- Passwords are stored in plain text (use proper hashing in production)
-- Use HTTPS in production environments
-- Implement proper input validation and sanitization
-- Add CSRF protection for production use
+⚠️ **This is a demonstration application. The following security measures should be implemented for production use:**
+
+### Current Security Limitations
+
+1. **Authentication**
+   - Passwords stored in plain text (use bcrypt or similar in production)
+   - No password complexity requirements
+   - No account lockout after failed attempts
+
+2. **Rate Limiting**
+   - No rate limiting on API endpoints
+   - Vulnerable to brute force attacks
+   - Recommended: Add express-rate-limit middleware
+
+3. **CSRF Protection**
+   - No CSRF token validation
+   - Recommended: Add csurf middleware for production
+
+4. **Session Security**
+   - Sessions not using secure cookies (requires HTTPS)
+   - No session expiration handling
+   - Recommended: Use `secure: true` and `httpOnly: true` cookie options in production
+
+5. **Input Validation**
+   - Basic validation only
+   - Recommended: Add comprehensive input sanitization
+   - Use parameterized queries (already implemented for SQL injection prevention)
+
+6. **HTTPS**
+   - Application runs on HTTP
+   - Recommended: Use HTTPS in production with valid SSL certificates
+
+### Production Recommendations
+
+```javascript
+// Add rate limiting
+const rateLimit = require('express-rate-limit');
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100 // limit each IP to 100 requests per windowMs
+});
+app.use(limiter);
+
+// Add CSRF protection
+const csrf = require('csurf');
+app.use(csrf());
+
+// Hash passwords
+const bcrypt = require('bcrypt');
+const hashedPassword = await bcrypt.hash(password, 10);
+
+// Secure session cookies
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: true,      // requires HTTPS
+    httpOnly: true,
+    maxAge: 24 * 60 * 60 * 1000
+  }
+}));
+```
 
 ## Future Enhancements
 
